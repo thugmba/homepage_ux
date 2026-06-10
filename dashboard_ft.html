@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunghai GMBA | UX Strategic Report 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --paper: #ffffff;
+            --institutional-blue: #003366;
+            --accent-gold: #c5a059;
+            --data-red: #a50034;
+            --data-blue: #006699;
+            --rule-heavy: 3px solid var(--ink);
+            --rule-medium: 1px solid var(--ink);
+            --rule-light: 0.5px solid #d1d1d1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .report-page {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: var(--paper);
+            padding: 5rem;
+            box-sizing: border-box;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Technical Header */
+        header {
+            border-bottom: var(--rule-heavy);
+            padding-bottom: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .report-id {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* KPI / Data Points */
+        .kpi-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--ink);
+            border: var(--rule-medium);
+            margin-bottom: 4rem;
+        }
+
+        .kpi-cell {
+            background: var(--paper);
+            padding: 2rem;
+            text-align: left;
+        }
+
+        .kpi-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.75rem;
+        }
+
+        .kpi-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .kpi-value span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--accent-gold);
+            margin-left: 0.4rem;
+        }
+
+        /* Layout Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 3rem;
+        }
+
+        .figure {
+            grid-column: span 12;
+            border-top: var(--rule-medium);
+            padding-top: 2rem;
+        }
+
+        .figure.half { grid-column: span 6; }
+        .figure.two-thirds { grid-column: span 8; }
+        .figure.one-third { grid-column: span 4; }
+
+        .figure-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .figure-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .figure-caption {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .chart-box {
+            height: 420px;
+            position: relative;
+        }
+
+        /* Quote Section - Editorial Style */
+        .insight-block {
+            grid-column: span 12;
+            background: #f9f9f9;
+            border-left: 6px solid var(--ink);
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .insight-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .insight-source {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        footer {
+            margin-top: 6rem;
+            padding-top: 1.5rem;
+            border-top: var(--rule-heavy);
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        @media (max-width: 850px) {
+            .report-page { padding: 2rem; }
+            .figure.half, .figure.two-thirds, .figure.one-third { grid-column: span 12; }
+            .kpi-section { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="report-page">
+    <div class="report-id">Ref: THU-GMBA-UX-2026-001</div>
+    <header>
+        <h1>Homepage Experience: Strategic Quantitative Review</h1>
+        <div class="metadata">
+            <div>Document: UX Strategy Dashboard</div>
+            <div>Cohort: International Students</div>
+            <div>Date: June 10, 2026</div>
+        </div>
+    </header>
+
+    <section class="kpi-section">
+        <div class="kpi-cell">
+            <div class="kpi-label">Total Participants</div>
+            <div class="kpi-value">28</div>
+        </div>
+        <div class="kpi-cell">
+            <div class="kpi-label">User Satisfaction</div>
+            <div class="kpi-value">68.6%</div>
+        </div>
+        <div class="kpi-cell">
+            <div class="kpi-label">Priority Gap</div>
+            <div class="kpi-value">High</div>
+        </div>
+        <div class="kpi-cell">
+            <div class="kpi-label">Primary Barrier</div>
+            <div class="kpi-value">Language</div>
+        </div>
+    </section>
+
+    <div class="content-grid">
+        <!-- Figure 1 -->
+        <div class="figure">
+            <div class="figure-num">Fig 1.1</div>
+            <h2 class="figure-title">The Expectation Gap Analysis</h2>
+            <p class="figure-caption">Quantitative comparison of mean importance vs. mean sufficiency scores across the international cohort. Red areas indicate priority for immediate resource allocation.</p>
+            <div class="chart-box" style="height: 500px;">
+                <canvas id="gapChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Figure 2 -->
+        <div class="figure">
+            <div class="figure-num">Fig 2.1</div>
+            <h2 class="figure-title">Strategic Priority Mapping (IPA Matrix)</h2>
+            <p class="figure-caption">Importance vs. Performance Analysis (IPA). Quadrant I represents critical deficiencies where user importance significantly exceeds current system sufficiency.</p>
+            <div class="chart-box" style="height: 550px;">
+                <canvas id="ipaChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Figure 3 -->
+        <div class="figure one-third">
+            <div class="figure-num">Fig 2.2</div>
+            <h2 class="figure-title">Inbound Discovery</h2>
+            <p class="figure-caption">Distribution of primary awareness channels among the international respondent cohort.</p>
+            <div class="chart-box">
+                <canvas id="sourceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="insight-block">
+            <p class="insight-text">"The current design should look exciting and inspiring – a gateway to global success."</p>
+            <div class="insight-source">Source: Qualitative Interview Feedback Protocol [ID: 04-INTL]</div>
+        </div>
+
+        <!-- Figure 4 -->
+        <div class="figure half">
+            <div class="figure-num">Fig 3.1</div>
+            <h2 class="figure-title">Barrier Impact Hierarchy</h2>
+            <p class="figure-caption">Quantified impact of specific friction points encountered during homepage navigation.</p>
+            <div class="chart-container" style="height: 300px;">
+                <canvas id="barrierChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Figure 5 -->
+        <div class="figure half">
+            <div class="figure-num">Fig 3.2</div>
+            <h2 class="figure-title">Format Delivery Preference</h2>
+            <p class="figure-caption">User preference for information architectural delivery of complex administrative procedures.</p>
+            <div class="chart-container" style="height: 300px;">
+                <canvas id="formatChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div>THU GMBA Strategic Planning Unit</div>
+        <div>Page 01 of 01</div>
+        <div>Confidential - Internal Use Only</div>
+    </footer>
+</div>
+
+<script>
+    // Technical Chart Defaults
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.font.size = 13;
+    Chart.defaults.color = '#1a1a1a';
+    Chart.defaults.scale.grid.color = '#e5e5e5';
+    Chart.defaults.elements.point.radius = 0; // Global radius reset
+
+    // IPA Chart
+    const ipaPoints = [
+        { label: 'Career Outcomes', x: 3.36, y: 4.29 },
+        { label: 'Tuition & Scholarships', x: 3.82, y: 4.46 },
+        { label: 'Work Permit Rules', x: 3.61, y: 4.21 },
+        { label: 'Chinese Support', x: 3.57, y: 4.18 },
+        { label: 'Visa & ARC', x: 3.79, y: 4.29 },
+        { label: 'Program Curriculum', x: 4.14, y: 4.36 },
+        { label: 'Health Services', x: 3.64, y: 4.04 },
+        { label: 'Housing Options', x: 3.46, y: 3.82 },
+        { label: 'Student Life', x: 3.36, y: 3.75 },
+        { label: 'Faculty Profiles', x: 4.07, y: 4.07 }
+    ];
+
+    new Chart(document.getElementById('ipaChart'), {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                data: ipaPoints,
+                backgroundColor: (c) => {
+                    const d = c.raw;
+                    if (d && d.y >= 4.15 && d.x < 3.68) return '#a50034';
+                    return '#003366';
+                },
+                pointRadius: 10,
+                pointHoverRadius: 12,
+                borderWidth: 1,
+                borderColor: '#000'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    padding: 14,
+                    titleFont: { family: 'JetBrains Mono', size: 14 },
+                    bodyFont: { family: 'Inter', size: 14 },
+                    callbacks: { label: (c) => c.raw.label }
+                }
+            },
+            scales: {
+                x: { 
+                    title: { display: true, text: 'PERFORMANCE SCORE (μ)', font: { family: 'JetBrains Mono', size: 12, weight: '700' } },
+                    min: 3.2, max: 4.3,
+                    grid: { drawTicks: true },
+                    ticks: { font: { family: 'JetBrains Mono', size: 11 } }
+                },
+                y: { 
+                    title: { display: true, text: 'IMPORTANCE SCORE (μ)', font: { family: 'JetBrains Mono', size: 12, weight: '700' } },
+                    min: 3.6, max: 4.6,
+                    grid: { drawTicks: true },
+                    ticks: { font: { family: 'JetBrains Mono', size: 11 } }
+                }
+            }
+        },
+        plugins: [{
+            id: 'quadrants',
+            beforeDraw(chart) {
+                const {ctx, chartArea: {top, bottom, left, right}, scales: {x, y}} = chart;
+                const midX = x.getPixelForValue(3.68);
+                const midY = y.getPixelForValue(4.15);
+                ctx.save();
+                ctx.strokeStyle = '#c5a059';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(midX, top); ctx.lineTo(midX, bottom);
+                ctx.moveTo(left, midY); ctx.lineTo(right, midY);
+                ctx.stroke();
+                
+                ctx.font = '700 11px "JetBrains Mono"';
+                ctx.fillStyle = '#a50034'; ctx.fillText('QUADRANT I: CONCENTRATE', left + 15, top + 20);
+                ctx.fillStyle = '#003366'; ctx.fillText('QUADRANT II: MAINTAIN', midX + 15, top + 20);
+                ctx.restore();
+            }
+        }]
+    });
+
+    // Gap Chart
+    const gapData = [
+        { label: 'Career Outcomes', imp: 4.29, suf: 3.36 },
+        { label: 'Tuition & Scholarships', imp: 4.46, suf: 3.82 },
+        { label: 'Work Permit Rules', imp: 4.21, suf: 3.61 },
+        { label: 'Chinese Support', imp: 4.18, suf: 3.57 },
+        { label: 'Visa & ARC', imp: 4.29, suf: 3.79 }
+    ];
+
+    new Chart(document.getElementById('gapChart'), {
+        type: 'bar',
+        data: {
+            labels: gapData.map(d => d.label),
+            datasets: [
+                { label: 'Importance', data: gapData.map(d => d.imp), backgroundColor: '#003366', barThickness: 20 },
+                { label: 'Performance', data: gapData.map(d => d.suf), backgroundColor: '#c5a059', barThickness: 20 }
+            ]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { font: { family: 'JetBrains Mono', size: 12 }, padding: 20 } } },
+            scales: { 
+                x: { min: 3, max: 5, ticks: { font: { family: 'JetBrains Mono', size: 11 } } },
+                y: { ticks: { font: { size: 13 } } }
+            }
+        }
+    });
+
+    // Discovery (Donut)
+    new Chart(document.getElementById('sourceChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Family/Friends', 'Website', 'Alumni', 'Fairs'],
+            datasets: [{
+                data: [42.9, 17.9, 14.3, 10.7],
+                backgroundColor: ['#003366', '#a50034', '#c5a059', '#333'],
+                borderWidth: 1,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: { legend: { position: 'bottom', labels: { font: { family: 'JetBrains Mono', size: 11 }, boxWidth: 12, padding: 15 } } }
+        }
+    });
+
+    // Barriers
+    new Chart(document.getElementById('barrierChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Chinese Only', 'Navigation', 'No Contacts', 'Technical'],
+            datasets: [{
+                data: [3.71, 3.21, 3.21, 3.11],
+                backgroundColor: '#a50034',
+                barThickness: 25
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { 
+                y: { max: 5, ticks: { font: { family: 'JetBrains Mono', size: 11 } } },
+                x: { ticks: { font: { family: 'JetBrains Mono', size: 11 } } }
+            }
+        }
+    });
+
+    // Formats
+    new Chart(document.getElementById('formatChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Guides', 'Infographics', 'Videos', 'PDFs'],
+            datasets: [{
+                data: [46.4, 17.9, 14.3, 14.3],
+                backgroundColor: ['#003366', '#c5a059', '#a50034', '#666'],
+                borderWidth: 1,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { font: { family: 'JetBrains Mono', size: 11 }, boxWidth: 12, padding: 15 } } }
+        }
+    });
+</script>
+
+</body>
+</html>

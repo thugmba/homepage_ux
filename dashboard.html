@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMBA Homepage UX Strategy Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A2342;
+            --teal: #008080;
+            --gold: #FFB81C;
+            --orange: #FF5A00;
+            --bg: #F8F9FA;
+            --white: #FFFFFF;
+            --gray: #6C757D;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--navy);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 2rem 5%;
+            text-align: left;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            padding: 2rem 5%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 0.5rem;
+            color: var(--navy);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .quote-card {
+            background: var(--bg);
+            padding: 1rem;
+            border-left: 4px solid var(--teal);
+            font-style: italic;
+            border-radius: 4px;
+        }
+
+        .rec-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rec-item {
+            background: var(--bg);
+            margin-bottom: 0.75rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .rec-item b {
+            color: var(--orange);
+            margin-right: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badge-q1 { background: var(--orange); color: white; }
+        .badge-q2 { background: var(--teal); color: white; }
+
+        @media (max-width: 900px) {
+            main { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .quote-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>GMBA Homepage UX Strategy Dashboard</h1>
+    <p>Visualizing insights from the survey data to drive a modern homepage redesign.</p>
+</header>
+
+<main>
+    <!-- IPA Scatter Plot -->
+    <div class="card full-width">
+        <span class="badge badge-q1">Strategic Priority</span>
+        <h2>Action Matrix: Importance-Performance Analysis (IPA)</h2>
+        <p>A scatter plot showing where user needs (Importance) meet current delivery (Sufficiency). Quadrant I is the critical focus area.</p>
+        <div class="chart-container">
+            <canvas id="ipaChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Needs Bar Chart -->
+    <div class="card">
+        <h2>Top 5 Information Needs</h2>
+        <div class="chart-container">
+            <canvas id="needsChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Format Preference -->
+    <div class="card">
+        <h2>Preferred Content Formats</h2>
+        <div class="chart-container">
+            <canvas id="formatsChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Qualitative Insights -->
+    <div class="card">
+        <h2>The User's Voice</h2>
+        <div class="quote-grid">
+            <div class="quote-card">"The current design doesn't look very modern... should look exciting and inspiring."</div>
+            <div class="quote-card">"I would add a 'Global Career Pipelines' section with success stories."</div>
+            <div class="quote-card">"English translation was very awkward... changes the website format."</div>
+            <div class="quote-card">"Dormitory information was the hardest to find."</div>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card">
+        <h2>Strategic Recommendations</h2>
+        <div class="rec-list">
+            <div class="rec-item"><b>Q1:</b> Create a dedicated "Career Outcomes" dashboard with placement data.</div>
+            <div class="rec-item"><b>UX:</b> Replace dense text with tabbed "Step-by-Step" written guides.</div>
+            <div class="rec-item"><b>Q1:</b> Ensure accurate, platform-native English translations for all paths.</div>
+            <div class="rec-item"><b>Q4:</b> Consolidate Faculty profiles to secondary pages to declutter the hero zone.</div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // IPA Data
+    const ipaData = [
+        { x: 3.36, y: 4.29, label: 'Career Outcomes' },
+        { x: 3.61, y: 4.21, label: 'Work Permits' },
+        { x: 3.57, y: 4.18, label: 'Chinese Support' },
+        { x: 4.14, y: 4.36, label: 'Program Curriculum' },
+        { x: 3.82, y: 4.46, label: 'Tuition & Fees' },
+        { x: 3.79, y: 4.29, label: 'Visa & ARC' },
+        { x: 3.46, y: 3.82, label: 'Housing' },
+        { x: 3.36, y: 3.75, label: 'Student Life' },
+        { x: 3.64, y: 4.04, label: 'Health Services' },
+        { x: 4.07, y: 4.07, label: 'Faculty Profiles' }
+    ];
+
+    const ctxIpa = document.getElementById('ipaChart').getContext('2d');
+    new Chart(ctxIpa, {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: 'Information Areas',
+                data: ipaData,
+                backgroundColor: (context) => {
+                    const d = context.raw;
+                    if (!d) return '#6C757D';
+                    if (d.y >= 4.15 && d.x < 3.68) return '#FF5A00'; // Q1
+                    if (d.y >= 4.15 && d.x >= 3.68) return '#008080'; // Q2
+                    if (d.y < 4.15 && d.x < 3.68) return '#6C757D'; // Q3
+                    return '#FFB81C'; // Q4
+                },
+                pointRadius: 8,
+                pointHoverRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { 
+                    title: { display: true, text: 'Sufficiency (Performance)' },
+                    min: 3.0, max: 4.6
+                },
+                y: { 
+                    title: { display: true, text: 'Importance' },
+                    min: 3.0, max: 4.6
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: (context) => context.raw.label + ': (Suf: ' + context.raw.x + ', Imp: ' + context.raw.y + ')'
+                    }
+                },
+                annotation: {
+                    // Chart.js Annotation plugin would go here, but using draw callback or simple lines for simplicity
+                }
+            }
+        }
+    });
+
+    // Top Needs Data
+    const ctxNeeds = document.getElementById('needsChart').getContext('2d');
+    new Chart(ctxNeeds, {
+        type: 'bar',
+        data: {
+            labels: ['Tuition/Fees', 'Course Content', 'Career Outcomes', 'Work Permits', 'Visa/ARC'],
+            datasets: [{
+                label: 'Mention Frequency',
+                data: [20, 17, 13, 9, 7],
+                backgroundColor: '#0A2342'
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // Formats Data
+    const ctxFormats = document.getElementById('formatsChart').getContext('2d');
+    new Chart(ctxFormats, {
+        type: 'doughnut',
+        data: {
+            labels: ['Step-by-Step Guide', 'Infographic', 'Video', 'PDF Checklist'],
+            datasets: [{
+                data: [13, 5, 4, 4],
+                backgroundColor: ['#008080', '#FFB81C', '#0A2342', '#6C757D']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GMBA Homepage UX Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        .chart-wrapper { margin-bottom: 50px; height: 500px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GMBA Homepage UX Analysis</h1>
+        
+        <div class="chart-wrapper">
+            <canvas id="q2Chart"></canvas>
+        </div>
+        
+        <div class="chart-wrapper">
+            <canvas id="gapChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Q2 Chart
+        const q2Data = {"Alumni recommendataions": 4, "Friends/Families": 12, "University website": 5, "Education fairs": 3, "Ranking sites": 1, "Agents": 1, "Social media": 2};
+        new Chart(document.getElementById('q2Chart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(q2Data),
+                datasets: [{
+                    label: 'How users first heard about the program',
+                    data: Object.values(q2Data),
+                    backgroundColor: '#4a90e2'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: 'Information Sources' }
+                }
+            }
+        });
+
+        // Gap Analysis Chart
+        new Chart(document.getElementById('gapChart'), {
+            type: 'bar',
+            data: {
+                labels: ["Program curriculum and course structure", "Tuition fees and scholarship opportunities", "Visa and Alien Resident Certificate (ARC) process", "Career outcomes and job placement in Taiwan/Asia", "Work permit and internship eligibility rules", "Housing options near or on campus (Taichung area)", "Chinese language support and requirements", "Faculty profiles and academic background", "Student life, clubs, and international community", "Health insurance and medical services"],
+                datasets: [
+                    {
+                        label: 'Importance (Q3)',
+                        data: [4.36, 4.46, 4.29, 4.29, 4.21, 3.82, 4.18, 4.07, 3.75, 4.04],
+                        backgroundColor: 'rgba(74, 144, 226, 0.6)',
+                        borderColor: 'rgb(74, 144, 226)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Sufficiency (Q4)',
+                        data: [4.14, 3.82, 3.79, 3.36, 3.61, 3.46, 3.57, 4.07, 3.36, 3.64],
+                        backgroundColor: 'rgba(231, 76, 60, 0.6)',
+                        borderColor: 'rgb(231, 76, 60)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 5 }
+                },
+                plugins: {
+                    title: { display: true, text: 'Importance vs Sufficiency Gap' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
